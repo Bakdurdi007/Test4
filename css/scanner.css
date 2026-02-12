@@ -1,0 +1,57 @@
+.scanner-container {
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.client-info {
+    text-align: left;
+    background: #f9f9f9;
+    padding: 15px;
+    border-left: 5px solid #3498db;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.client-info p {
+    margin: 8px 0;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 5px;
+    color: #333;
+}
+
+.client-info p strong {
+    color: #2c3e50;
+}
+
+#reader {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #2c3e50;
+    margin-bottom: 20px;
+}
+
+#result-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.hidden { display: none; }
+
+button {
+    padding: 12px 20px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.retry-btn { background: #95a5a6; }
+
+#status-msg { margin-top: 15px; font-weight: bold; }

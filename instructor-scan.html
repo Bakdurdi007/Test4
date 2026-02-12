@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true" || localStorage.getItem("userRole") !== "instructor") {
+            window.location.href = "index.html";
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruktor Skaneri</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/scanner.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        #timer-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 15px 0;
+            text-align: center;
+            border: 3px solid #e74c3c;
+            padding: 10px;
+            border-radius: 10px;
+            background: #fff;
+        }
+        .timer-active {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        #start-btn {
+            background: #f39c12;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<main class="main-content">
+    <div class="scanner-container">
+        <h2><i class="fas fa-qrcode"></i> QR Kodni Skanerlang</h2>
+
+        <div id="reader"></div>
+
+        <div id="result-box" class="hidden">
+            <h3 style="margin-bottom: 10px;">Mashg'ulot ma'lumotlari:</h3>
+
+            <div id="qr-result"></div>
+
+            <div id="timer-display" class="hidden">00:00:00</div>
+
+            <div style="margin-top: 20px;">
+                <button id="start-btn" onclick="startLessonTimer()" class="hidden">
+                    <i class="fas fa-play"></i> Mashg'ulotni boshlash
+                </button>
+
+                <button id="send-btn" onclick="sendToGoogleSheet()" style="background: #27ae60;">
+                    <i class="fas fa-cloud-upload-alt"></i> Ma'lumotni jo'natish
+                </button>
+
+                <button class="retry-btn" onclick="restartScanner()">
+                    <i class="fas fa-sync"></i> Qayta skanerlash
+                </button>
+            </div>
+        </div>
+
+        <div id="status-msg"></div>
+    </div>
+</main>
+
+<audio id="warning-sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+<audio id="end-sound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+
+<script src="js/scanner.js?v=3.0"></script>
+</body>
+</html>
